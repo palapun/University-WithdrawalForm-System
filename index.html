@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ฟอร์มถอนรายวิชา</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Kanit', sans-serif;
+      margin: 0;
+      padding: 0 50px 40px;
+      background-image: url('https://static.trueplookpanya.com/tppy/member/m_525000_527500/525016/cms/images/nontri-59_19.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      min-height: 100vh;
+    }
+
+    .description-box {
+      background-color: rgba(13, 83, 2, 0.65);
+      color: #b9d88b;
+      width: 440px;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(13, 83, 2, 0.5);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 410px;
+    }
+
+    .description-box h3 {
+      font-weight: 700;
+      color: #a6d07c;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    }
+
+    .description-box p {
+      font-size: 1rem;
+      margin: 0 0 2rem 0;
+      color: #d4f1c5;
+      text-shadow: 0 0 2px rgba(0,0,0,0.3);
+      flex-grow: 1;
+    }
+
+    .contact-info {
+      font-size: 0.95rem;
+      color: #d4f1c5;
+      text-shadow: 0 0 2px rgba(0,0,0,0.3);
+      border-top: 1px solid rgba(213, 241, 197, 0.5);
+      padding-top: 1rem;
+      margin-top: auto;
+      line-height: 1.4;
+    }
+
+    form {
+      background-color: rgba(255, 255, 255, 0.9);
+      padding: 1.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(124, 179, 66, 0.3);
+      width: 300px;
+      transition: box-shadow 0.3s ease;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    form:hover,
+    form:focus-within {
+      box-shadow: 0 12px 30px rgba(124, 179, 66, 0.6);
+    }
+
+    .form-logo {
+      display: block;
+      margin: 0 auto 10px;
+      width: 60px;
+      height: auto;
+      user-select: none;
+    }
+
+    h2 {
+      text-align: center;
+      margin: 0 0 1.2rem;
+      font-weight: 400;
+      font-size: 1.4rem;
+      color: #0d5302;
+      text-shadow: 1px 1px 1px rgba(13, 83, 2, 0.4);
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: 500;
+      color: #2e7d32;
+      font-size: 1rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #aed581;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #7cb342;
+      box-shadow: 0 0 8px rgba(124, 179, 66, 0.5);
+      outline: none;
+    }
+
+    button[type="submit"] {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 12px;
+      background-color: #0d5302;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    button[type="submit"].enabled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    button[type="submit"]:hover.enabled {
+      background-color: #093801;
+      box-shadow: 0 5px 15px rgba(9, 56, 1, 0.7);
+    }
+
+    #error {
+      color: #c62828;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 1rem;
+      min-height: 1.2em;
+    }
+
+    .confirm-checkbox {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #2e7d32;
+      user-select: none;
+    }
+
+    .confirm-checkbox input[type="checkbox"] {
+      margin-right: 0.5rem;
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+      background-image:
+        linear-gradient(45deg, transparent 50%, #7cb342 50%),
+        linear-gradient(135deg, #7cb342 50%, transparent 50%),
+        linear-gradient(to right, #aed581, #aed581);
+      background-position:
+        calc(100% - 20px) calc(1em + 2px),
+        calc(100% - 15px) calc(1em + 2px),
+        calc(100% - 25px) 0.5em;
+      background-size: 5px 5px, 5px 5px, 1px 1.5em;
+      background-repeat: no-repeat;
+      padding-right: 35px;
+    }
+  </style>
+</head>
+<body>
+  <div class="description-box">
+    <h3>คำอธิบายก่อนถอนรายวิชา</h3>
+    <p>
+      ก่อนทำการถอนรายวิชา กรุณาตรวจสอบข้อมูลอย่างละเอียด และเข้าใจผลกระทบที่จะเกิดขึ้นกับผลการเรียนและสถานะการศึกษา หากมีข้อสงสัยกรุณาปรึกษาอาจารย์ที่ปรึกษาหรือเจ้าหน้าที่ฝ่ายทะเบียนก่อนดำเนินการ
+    </p>
+
+    <div class="contact-info">
+      มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน  <br/>
+      เลขที่ 1 หมู่ 6 ต.กำแพงแสน อ.กำแพงแสน จ.นครปฐม 73140<br/>
+      โทรศัพท์ : 0 2942 8003-19<br/><br/>
+      2025 © สำนักบริหารการศึกษา Kasetsart University
+    </div>
+  </div>
+
+  <form id="dropForm" novalidate>
+    <img class="form-logo" src="https://upload.wikimedia.org/wikipedia/th/thumb/5/51/Logo_ku_th.svg/1920px-Logo_ku_th.svg.png" alt="KU Logo" />
+    <h2>ฟอร์มถอนรายวิชา</h2>
+
+    <label for="subject">เลือกรายวิชา</label>
+    <select name="subject" id="subject" required>
+      <option value="">--กรุณาเลือกรายวิชา--</option>
+      <option value="cobol">C Programming</option>
+      <option value="stat">Web Technology</option>
+      <option value="machine">Software Testing</option>
+    </select>
+
+    <label for="username">Username</label>
+    <input type="text" id="username" required />
+
+    <label for="email">Email</label>
+    <input type="email" id="email" required />
+
+    <label for="password">Password</label>
+    <input type="password" id="password" required />
+
+    <label class="confirm-checkbox">
+      <input type="checkbox" id="confirmCheck" />
+      ยืนยันว่าข้อมูลถูกต้องและครบถ้วน
+    </label>
+
+    <button type="submit" id="submitBtn" disabled>ส่งข้อมูล</button>
+
+    <p id="error"></p>
+  </form>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('dropForm');
+      const confirmCheck = document.getElementById('confirmCheck');
+      const submitBtn = document.getElementById('submitBtn');
+      const errMsg = document.getElementById('error');
+
+      confirmCheck.addEventListener('change', () => {
+        if (confirmCheck.checked) {
+          submitBtn.disabled = false;
+          submitBtn.classList.add('enabled');
+        } else {
+          submitBtn.disabled = true;
+          submitBtn.classList.remove('enabled');
+        }
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        errMsg.textContent = "";
+
+        if (
+          !form.subject.value ||
+          !form.username.value.trim() ||
+          !form.email.value.trim() ||
+          !form.password.value.trim()
+        ) {
+          errMsg.textContent = "กรุณากรอกข้อมูลให้ครบทุกช่อง";
+          return;
+        }
+
+        if (form.password.value.length < 6) {
+          errMsg.textContent = "รหัสผ่านควรกรอกอย่างน้อย 6 ตัวอักษร";
+          return;
+        }
+
+        const reg = /^[a-zA-Z0-9]+$/;
+        if (!reg.test(form.password.value)) {
+          errMsg.textContent = "รหัสผ่านสามารถใช้ได้เพียง A-Z, a-z, และ 0-9 เท่านั้น";
+          return;
+        }
+
+        alert('ส่งฟอร์มสำเร็จ!');
+        form.submit();
+      });
+    });
+  </script>
+</body>
+</html>
